@@ -1,0 +1,6 @@
+{
+  "gh_path": "C:\\path\\to\\original_rhino8.gh",
+  "out_json": "C:\\path\\to\\rh8_baseline.json",
+  "rh9_gh_path": "C:\\path\\to\\migrated_rhino9.gh",
+  "rh9_out_json": "C:\\path\\to\\rh9_result.json"
+}

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Environment & secrets
+.env
+.env.local
+
+# Rhino / Grasshopper temporary & autosave files
+*.3dmbak
+*.gh.bak
+*.bak
+*.tmp
+~$*
+*.log
+
+# OS / Editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Local transient evaluation / scratch outputs
+scratch/
+rh8_baseline.json
+rh9_result.json
+eval_cfg.json
+*.png.tmp

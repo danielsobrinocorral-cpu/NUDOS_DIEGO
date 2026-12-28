@@ -17,20 +17,20 @@ Approved two-stage implementation plan separating **Rhino 9 compatibility** from
 
 ---
 
-## Phase 2 — R2 → R3 Node Redesign (`06_v2.2_Paso2_Diseno_R3_Rhino9.gh`) — ⏳ NEXT
+## Phase 2 — R2 → R3 Node Redesign (`06_v2.2_Paso2_Diseno_R3_Rhino9.gh`) — ✅ BUILT & VERIFIED (Pending Live Rhino 9 Sign-off & R3 PDF Guide)
 
-Starting strictly from the verified Phase 1 file, add ONE clean, 100% native, upstream `Dispatch`-gated R3 module matching `04_Referencias_Nudos/Nudo_Objetivo_R3/R3-6-PLAb-1_FOTO.jpg`:
+Built reproducibly via `scripts/build_v2_2_r3_rhino9.ps1` directly on top of `05_v2.1_Paso1_Compatible_Rhino9_VERIFICADO.gh` (`2,321 → 2,461` objects, `4` compact green `R3 —` groups, `0` binary audit issues, `0` red errors across R3 Fast / R2 / STL Export modes):
 
-- **Group 01 (Control Panel):**
-  - `Modo diseño (False=R2, True=R3)` (Boolean Toggle, gates R3 module upstream via `Dispatch`)
+- **Group 01 (`R3 — 01. Parámetros y Control R2/R3`):**
+  - `Modo diseño (False=R2, True=R3)` (Boolean Toggle, default `True`, gates R3 Groups 06 & 07 upstream via `Dispatch`)
   - `Unir sólido final para exportar STL` (Boolean Toggle, default `False`, gates `Solid Union` upstream via `Dispatch` for instant slider editing)
-  - `Espesor paredes brazo (mm)`
-  - `Espesor nervio central (mm)`
-  - `Espesor pared casquillo tornillo (mm)`
-- **Group 06 (R3 Arm Slots & Central Rib):** 2 parallel vertical through-slots per arm + central radial vertical rib (strictly 1 direction vector per arm to prevent tree duplication).
-- **Group 07 (R3 Coaxial Bolt Sleeves):** 2 horizontal coaxial cylindrical sleeves per arm (`Extrude` Direction properly grafted).
-- **Group 08 (Watertight Bambu Lab STL Output):** Fast Mesh preview path (`False`) + watertight `Brep Join → Solid Union → Mesh Brep` (`0 naked edges`) export path (`True`).
-- **Documentation:** Update the Spanish illustrated R3 visual guide PDF after Phase 2 verification.
+  - `Espesor paredes brazo (mm)` (`2.0 mm`, range `0.8..4.0`)
+  - `Espesor nervio central (mm)` (`2.0 mm`, range `0.8..4.0`)
+  - `Espesor pared casquillo tornillo (mm)` (`1.6 mm`, range `0.6..4.0`, `D_ext = 6.4 mm`)
+- **Group 06 (`R3 — 06. Aligeramiento Brazos`):** Replaces R2 solid arm top face `[54f55f]` with 2 parallel vertical slots + central radial vertical rib + 8 vertical slot walls + 2 flat slot floors at the exact `19.8 mm` pocket floor level (`b20bcf`/`447179` & `07b217`/`35b46a`), keeping the `2.2 mm` bottom plate (`468e27`/`5f1df7`) intact and `cb2f86` at `12 / 12` with `0` extra naked edges.
+- **Group 07 (`R3 — 07. Casquillos Cilíndricos Tornillos`):** 2 horizontal coaxial closed solid hollow bolt sleeves per arm (`100 / 100` `IsSolid = True` Breps, `100 / 100` closed `0`-naked-loop Meshes), inset `0.5 mm` inside inner/outer walls to prevent coplanar z-fighting, with grafted `Extrude` Direction and `SimplifyData` tree alignment (`12br/100`).
+- **Group 08 (`R3 — 08. Ensamblaje Rápido y Exportación STL`):** Fast `Mesh Join → Weld → Unify` preview path (`False`) + upstream `Dispatch`-gated planar-cap closed check → `Solid Union` + `Combine Data` fallback (`True`, single watertight solid on flat nodes and `12 / 12` welded Millipede+Sleeves on curved 3D domes with `0` red errors). Visible output: `NUDO_R3_FINAL`.
+- **Documentation:** Update the Spanish illustrated R3 visual guide PDF after Diego's live Rhino 9 confirmation.
 
 ---
 

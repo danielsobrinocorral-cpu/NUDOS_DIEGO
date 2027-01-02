@@ -83,8 +83,6 @@
   - Phase 2 R3 (`01_Grasshopper/06_v2.2_Paso2_Diseno_R3_Rhino9.gh` v2.2.1 Unified, `2,472` objects, `0` errors) built, fixed for single-mesh Bambu Studio export & unobstructed bolt bores, verified, and confirmed by Diego.
   - Full geometric reverse-engineering of Diego's new R6 design (`New desing/R6-6-PLAb-1_RHINO.3dm` & `R6-6-PLAb-1_FOTO.jpg`) completed and documented above.
 - **Immediate next steps (Start here in the new conversation):**
-  1. Ask Diego to confirm the **2 open preferences** before building `New desing/01_v3.0_Diseno_R6_Rhino9.gh`:
-     - **Canvas cleanliness:** Dedicated R6-only definition (no legacy R2/R3 toggle since `05_v2.1` & `06_v2.2` remain in `01_Grasshopper/`), OR keep a mode toggle inside the R6 file?
-     - **Default bolt-sleeve wall thickness:** `1.0 mm` (exact match to `R6-6-PLAb-1_RHINO.3dm`) OR `1.2 mm` (tested in `06_v2.2_Paso2_Diseno_R3_Rhino9_diego.gh`)?
-  2. Build reproducible PowerShell/C# builder (`scripts/build_v3_0_r6_rhino9.ps1`) → `New desing/01_v3.0_Diseno_R6_Rhino9.gh` (100% native GH components, starting from verified `05_v2.1` + `v2.2.1` unified `Solid Difference` pocket pattern).
+  1. **Wait for Diego's design explanation first** — do NOT start building or firing off clarifying questions before reading Diego's full explanation of how he wants R6 to work. Acknowledge `CONTEXT.md` + the extracted R6 geometry and incorporate Diego's design notes directly into the plan.
+  2. Once aligned, build reproducible PowerShell/C# builder (`scripts/build_v3_0_r6_rhino9.ps1`) → `New desing/01_v3.0_Diseno_R6_Rhino9.gh` (100% native GH components, keeping all files in `01_Grasshopper/` untouched, starting from verified `05_v2.1` + `v2.2.1` unified `Solid Difference` pocket pattern).
   3. Run Gate 1 (`verify_gh.ps1`) + Gate 2 (headless Rhino 8 / live Rhino 9 evaluation + shaded renders across flat 6-arm and curved 3/4/5/6-arm dome nodes, verifying `DisjointMeshCount = 1`, `0` red errors, unobstructed bolt bores, and clean printable wall thicknesses).

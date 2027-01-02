@@ -30,7 +30,19 @@ Built reproducibly via `scripts/build_v2_2_r3_rhino9.ps1` directly on top of `05
 - **Group 07 (`R3 — 07. Casquillos Cilíndricos Tornillos (Volumen Sólido)`):** 2 closed solid outer-sleeve cylinders per arm (`50br/100`, `100 / 100` `IsSolid = True`, oversized `±1 mm` axially) used directly as cutting volumes so the cylindrical sleeve walls become native faces of the node Brep.
 - **Group 06 (`R3 — 06. Aligeramiento Brazos + Casquillos Integrados`):** Builds 2 closed solid slot-void prisms per arm (`50/50` `IsSolid = True`), subtracts the 2 solid outer-sleeve cylinders via native `Solid Difference` (trimming the central rib cleanly around both sleeves so **zero** inner walls obstruct the bolt bores), culls only the top cap face (`Surface Closest Point → Smaller Than(0.001, d) → Cull Pattern → Path Mapper {A;B;C}->{A;B}`), and joins into ONE seamless 19-face Brep per arm (`Brep_Brazo_R3 = 50br/50`, `naked = 4/arm`) → `cb2f86 = 12br/12` (`nakedBrep = 208`, identical to R2) and `c96d41 DisjointMeshCount = 1` (**zero separate bolt cylinder meshes in Bambu Studio**).
 - **Group 08 (`R3 — 08. Ensamblaje Único y Exportación STL`):** Single unified node mesh (`b2657d → Weld → Unify`) + upstream `Dispatch`-gated planar-cap closing for `0`-naked-edge flat-node STL export. Visible output: `NUDO_R3_FINAL`.
-- **Documentation:** Update the Spanish illustrated R3 visual guide PDF after Diego's live Rhino 9 confirmation.
+
+---
+
+## Phase 2B — New R6 Node Redesign (`New desing/01_v3.0_Diseno_R6_Rhino9.gh`) — 🔜 NEXT
+
+Preserves all R2 & R3 `.gh` files untouched in `01_Grasshopper/` and starts the new R6 Grasshopper generation inside `New desing/` matching `New desing/R6-6-PLAb-1_RHINO.3dm` & `R6-6-PLAb-1_FOTO.jpg` (100% native GH components):
+
+- **Preserved Envelope:** Same `22.0 mm` height, `19.8 mm` pocket floor (`2.2 mm` bottom baseplate), `13.6 mm` flat arm end faces (`u = 29.0 mm`), and `Ø 3.2 mm` coaxial dual bolt holes.
+- **4 Parametric R6 Features:**
+  1. **Continuous Concentric Hoop Ring Rib** (`1.5 mm` default, `R = 20.44–21.94 mm` on 6-arm ref; proportional ratio along arm span on 3D dome nodes) dividing each arm into a `2 × 2` pocket grid and splitting inter-arm valleys into inner/outer zones.
+  2. **Inner Circular Cavity with Flat Bolt Landings** (`R = 14.92 mm` circular arc transitions between the flat inner washer/nut seating faces at `u = 14.5 mm`).
+  3. **Inter-Arm Curved Arch Rib** (`2.0 mm` default, `R = 5.04–7.04 mm` centered on bisector at `r = 21.96 mm` on 6-arm ref; adaptive to angular gap on 3–6 arm nodes with minimum pocket-area filter), creating `1` inner D-pocket + `2` outer corner triangular pockets per inter-arm zone.
+  4. **Unified Integral Bolt Sleeves** (`1.0 mm` or `1.2 mm` wall) via `v2.2.1` `Solid Difference` pocket carving (`DisjointMeshCount = 1`, zero disjoint Bambu Studio meshes, zero bore obstructions).
 
 ---
 
